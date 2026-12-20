@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smart-shop-mcp"
+version = "0.1.0"
+description = "Hybrid Brazilian marketplace shopping assistant exposed as a FastMCP server and Gemini-powered Telegram bot."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.8.0",
+    "mcp>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "respx>=0.22.0",
+]
+
+[project.scripts]
+smart-shop-mcp = "smart_shop.mcp_server:main"
+smart-shop-bot = "smart_shop.telegram_bot:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smart_shop"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
